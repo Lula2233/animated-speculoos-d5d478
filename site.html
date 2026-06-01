@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veltis | Inovação e Excelência</title>
+    <style>
+        /* Variáveis de Cores (Tema Azul e Laranja) */
+        :root {
+            --azul-principal: #244978;
+            --azul-escuro: #003377;
+            --laranja-principal: #ff7300;
+            --laranja-hover: #e66800;
+            --fundo-claro: #f8f9fa;
+            --texto-escuro: #333333;
+            --texto-claro: #ffffff;
+        }
+
+        /* Reset Básico e Tipografia */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--texto-escuro);
+            background-color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        /* Navegação */
+        header {
+            background-color: var(--azul-principal);
+            color: var(--texto-claro);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--laranja-principal);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--laranja-principal);
+        }
+
+        /* Estrutura das Secções */
+        section {
+            padding: 100px 5% 60px; /* Padding top maior para compensar o header fixo */
+        }
+
+        .bg-claro {
+            background-color: var(--fundo-claro);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--azul-principal);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        h2 span {
+            color: var(--laranja-principal);
+        }
+
+        /* Botões Animados */
+        .btn {
+            display: inline-block;
+            background-color: var(--laranja-principal);
+            color: var(--texto-claro);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(255, 115, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--laranja-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(255, 115, 0, 0.4);
+        }
+
+        /* História e Quem Somos */
+        .historia-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Missão e Valores */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-valor {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--laranja-principal);
+        }
+
+        /* Soluções */
+        .solucoes-texto {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Equipa */
+        .equipa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .membro {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .membro:hover {
+            transform: translateY(-10px);
+        }
+
+        .foto-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+            border: 4px solid var(--azul-principal);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.9rem;
+            overflow: hidden;
+        }
+
+        .foto-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .membro h3 {
+            color: var(--azul-principal);
+            margin-bottom: 5px;
+        }
+
+        .membro p {
+            color: var(--laranja-principal);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Candidatura (Formulário) */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--azul-principal);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--azul-escuro);
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--laranja-principal);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--azul-escuro);
+            color: var(--texto-claro);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Em projetos reais, adiciona-se um menu hambúrguer aqui */
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Veltis</div>
+        <nav>
+            <ul>
+                <li><a href="#historia">História & Quem Somos</a></li>
+                <li><a href="#missao">Missão & Valores</a></li>
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#equipa">Equipa</a></li>
+                <li><a href="#candidatura">Candidaturas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section id="historia">
+        <div class="historia-container">
+            <h2>Quem <span>Somos</span></h2>
+            <p>Nascemos de uma vontade inabalável de transformar a forma como as organizações operam. A nossa história começou com a simples ideia de que a tecnologia e a estratégia devem caminhar de mãos dadas.</p>
+            <br>
+            <p>Hoje, somos uma empresa líder na representação de soluções para negócios, dedicada a capacitar os nossos clientes com ferramentas de vanguarda que impulsionam o crescimento e a eficiência operacional a longo prazo.</p>
+        </div>
+    </section>
+
+    <section id="missao" class="bg-claro">
+        <h2>A Nossa Missão e <span>Valores</span></h2>
+        <div class="grid-2">
+            <div class="card-valor">
+                <h3 style="color: var(--azul-principal); margin-bottom: 15px;">A Nossa Missão</h3>
+                <p>Fornecer o elo vital entre problemas complexos e soluções empresariais eficazes, garantindo que cada cliente atinge o seu potencial máximo através dos nossos serviços e parcerias inovadoras.</p>
+            </div>
+            <div class="card-valor">
+                <h3 style="color: var(--azul-principal); margin-bottom: 15px;">Os Nossos Valores</h3>
+                <ul style="padding-left: 20px; color: var(--texto-escuro);">
+                    <li><strong>Inovação:</strong> Procuramos sempre o próximo grande passo.</li>
+                    <li><strong>Integridade:</strong> Transparência total com os nossos parceiros.</li>
+                    <li><strong>Foco no Cliente:</strong> O seu sucesso é o nosso sucesso.</li>
+                    <li><strong>Excelência:</strong> Padrões elevados em todas as entregas.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucoes">
+        <h2>O Que <span>Fazemos</span></h2>
+        <p class="solucoes-texto">Somos uma empresa especializada em representar soluções inovadoras. Estabelecemos a ponte entre produtos tecnológicos de excelência e as empresas que necessitam de otimizar os seus fluxos de trabalho. Transformamos desafios em vitórias processuais.</p>
+        <div style="text-align: center;">
+            <a href="#candidatura" class="btn">Saiba Mais Connosco</a>
+        </div>
+    </section>
+
+    <section id="equipa" class="bg-claro">
+        <h2>A Nossa <span>Equipa</span></h2>
+        <div class="equipa-grid">
+
+            <div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/fernando.png" alt="Fernando Barbosa" width="150" height="150">
+    </div>
+    <h3>Fernando Barbosa</h3>
+    <p>CEO</p>
+    </div>
+
+<div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/vania.png" alt="Vania Pinto" width="150" height="150">
+    </div>
+    <h3>Vania Pinto</h3>
+    <p>Psicóloga</p>
+    <span style="font-size: 0.9rem;">Visão estratégica e liderança na integração de soluções corporativas.</span>
+</div>
+
+<div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/manuela.png" alt="Manuela Fernandes" width="150" height="150">
+    </div>
+    <h3>Manuela Fernandes</h3>
+    <p>Gestor de Parcerias</p>
+    <span style="font-size: 0.9rem;">Estabelece e nutre as relações vitais com fornecedores de soluções.</span>
+</div>
+
+<div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/antony.png" alt="Antony Nunes" width="150" height="150">
+    </div>
+    <h3>Antony Nunes</h3>
+    <p>Junior</p>
+    <span style="font-size: 0.9rem;">Lidera a arquitetura técnica e integração de sistemas nas empresas.</span>
+</div>
+
+<div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/andre.png" alt="André Iannucci" width="150" height="150">
+    </div>
+    <h3>André Iannucci</h3>
+    <p>Junior</p>
+    <span style="font-size: 0.9rem;">Estabelece e nutre as relações vitais com fornecedores de soluções.</span>
+</div>
+
+<div class="membro">
+    <div class="foto-placeholder">
+        <img src="imagens/luis.png" alt="Luís Teixeira" width="150" height="150">
+    </div>
+    <h3>Luís Teixeira</h3>
+    <p>Junior</p>
+    <span style="font-size: 0.9rem;">Garante a eficiência e implementação ágil das soluções nos clientes.</span>
+</div>
+
+            
+        </div>
+    </section>
+
+    <section id="candidatura">
+        <h2>Junte-se a <span>Nós</span></h2>
+        <p style="text-align: center; margin-bottom: 30px;">Procuramos talento apaixonado por transformar o mundo empresarial.</p>
+        
+        <div class="form-container">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Introduza o seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Endereço de Email</label>
+                    <input type="email" id="email" name="email" placeholder="Introduza o seu email" required>
+                </div>
+                <div class="form-group">
+                    <label for="cargo">Cargo Pretendido</label>
+                    <input type="text" id="cargo" name="cargo" placeholder="Ex: Desenvolvedor, Gestor, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem / Resumo do Perfil</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Fale-nos um pouco sobre a sua experiência..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Candidatura</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SoluçõesCorp. Todos os direitos reservados. | Inovação em cada passo.</p>
+    </footer>
+
+</body>
+</html>
